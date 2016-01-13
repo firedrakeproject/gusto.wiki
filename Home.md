@@ -39,28 +39,28 @@ where B is the linearisation of \Phi_{\bar{u},dt}x^* about the reference profile
 \Phi_{\bar{u},x^*} \approx x^* + B(x^n + \alpha*dt*(y^k - x^n)).
 
 Hence, the steps are:
-(1) Compute x^*.
-(2) set k=0, y^k = x^n.
-(3) compute \bar{u} from y^k.
-(4) calculate x^+ using \bar{u} by calling advection schemes independently for (u,\rho,\theta) [or possibly sequentially for conservative theta advection],
-(5) compute the residual x^+ - dt/2Ny^k - y^k,
-(6) solve the linear system for dy^{k+1}, 
-(7) update y^{k+1} = y^k + dy^{k+1}.
-(8) increment k and return to (3) if the max number of iterations has not been reached.
+ 1. Compute x^*.
+ 2. set k=0, y^k = x^n.
+ 3. compute \bar{u} from y^k.
+ 4. calculate x^+ using \bar{u} by calling advection schemes independently for (u,\rho,\theta) [or possibly sequentially for conservative theta advection],
+ 5. compute the residual x^+ - dt/2Ny^k - y^k,
+ 6. solve the linear system for dy^{k+1}, 
+ 7. update y^{k+1} = y^k + dy^{k+1}.
+ 8. increment k and return to (3) if the max number of iterations has not been reached.
 
 If the advection schemes are expensive to evaluate compared to evaluating N, then there is some benefit to returning to (5) instead of (3). Hence, we get the modified scheme:
 
 Hence, the steps are:
-(1) Compute x^*.
-(2) set "outer iteration" counter k=0, y^0 = x^n.
-(3) compute \bar{u} from y^k.
-(4) calculate x^+ using \bar{u} by calling advection schemes independently for (u,\rho,\theta) [or possibly sequentially for conservative theta advection],
-(5) set "inner iteration" counter i=0, y^{k,0} = y^k.
-(5) compute the residual x^+ - dt/2Ny^{k,i} - y^{k,i},
-(6) solve the linear system for dy^{k,i+1}, 
-(7) update y^{k,i+1} = y^{k,i} + dy^{k,i+1}.
-(8) Increment i. If i<i_max, go to 5.
-(8) increment k. If k<k_max, go to 3.
+ 1. Compute x^*.
+ 2. set "outer iteration" counter k=0, y^0 = x^n.
+ 3. compute \bar{u} from y^k.
+ 4. calculate x^+ using \bar{u} by calling advection schemes independently for (u,\rho,\theta) [or possibly sequentially for conservative theta advection],
+ 5. set "inner iteration" counter i=0, y^{k,0} = y^k.
+ 6. compute the residual x^+ - dt/2Ny^{k,i} - y^{k,i},
+ 7. solve the linear system for dy^{k,i+1}, 
+ 8. update y^{k,i+1} = y^{k,i} + dy^{k,i+1}.
+ 9. Increment i. If i<i_max, go to 5.
+ 10. increment k. If k<k_max, go to 3.
 
 # Code implementation
 
