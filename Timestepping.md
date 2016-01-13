@@ -1,6 +1,6 @@
-Rather than having a monolithic timestepper that encodes the scheme, we should think a little about how to encapsulate the set of operations required.  The timestepping library the James Maddison wrote for dolfin-adjoint (http://www.sciencedirect.com/science/article/pii/S0045782514000966) may provide inspiration.  Having loooked at the code in the past, I do not think we can lift it, however we may wish to consider some of the ideas.
+# Encapsulating the timestepping of the model
 
-The proposed timestepping run method:
+A timestepper class which has a run() method,
 
 ```python
 def run(self):
@@ -8,7 +8,7 @@ def run(self):
    dt = self.dt
    tmax = self.tmax
 
-   self.xn = self.x_init
+   self.xn.assign(self.x_init)
 
    while(t<tmax - 0.5*dt):
        t += dt 
@@ -28,7 +28,13 @@ def run(self):
                self.xnp1 += self.dy
 ```
 
-Is not extensible, or modifiable, without editing the main code base.  This is a recipe for problems.  James' solution was to have a timestepping object to which one _adds_ a sequence of solves.  He then picks these apart to find the dependencies and the updates (the `assign` statements above).  Perhaps a halfway house if to have a sketch like this:
+It's useful to have the advection methods as class objects as then we can test them independently of the rest of the solver. So, a usercode execution script needs to instantiate these class objects and then put them into the timestepper class object.
+
+Q: is it better to do this with an `__init__` method or just to put them in the object from the execution script?
+
+Rather than having a monolithic timestepper that encodes the scheme, we should think a little about how to encapsulate the set of operations required.  The timestepping library the James Maddison wrote for dolfin-adjoint (http://www.sciencedirect.com/science/article/pii/S0045782514000966) may provide inspiration.  Having loooked at the code in the past, I do not think we can lift it, however we may wish to consider some of the ideas.
+
+The proposed timestepping run method is not extensible, or modifiable, without editing the main code base.  This is a recipe for problems.  James' solution was to have a timestepping object to which one _adds_ a sequence of solves.  He then picks these apart to find the dependencies and the updates (the `assign` statements above).  Perhaps a halfway house if to have a sketch like this:
 
 ```python
 
