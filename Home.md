@@ -89,4 +89,8 @@ def run(self):
                self.xrhs -= self.xnp1
                self.linear_system.solve() # solves linear system and places result in self.dy
                self.xnp1 += self.dy
-```         
+```
+
+It's useful to have the advection methods as class objects as then we can test them independently of the rest of the solver. So, a usercode execution script needs to instantiate these class objects and then put them into the timestepper class object.
+
+Q: is it better to do this with an __init__ method or just to put them in the object from the execution script?
