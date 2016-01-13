@@ -63,6 +63,9 @@ Hence, the steps are:
 (8) increment k. If k<k_max, go to 3.
 
 # Code implementation
+
+### Timestepper class
+
 A timestepper class which has a run() method,
 
 ```
@@ -71,7 +74,7 @@ def run(self):
    dt = self.dt
    tmax = self.tmax
 
-   self.xn = self.x_init
+   self.xn.assign(self.x_init)
 
    while(t<tmax - 0.5*dt):
        t += dt 
@@ -94,3 +97,8 @@ def run(self):
 It's useful to have the advection methods as class objects as then we can test them independently of the rest of the solver. So, a usercode execution script needs to instantiate these class objects and then put them into the timestepper class object.
 
 Q: is it better to do this with an `__init__` method or just to put them in the object from the execution script?
+
+### Model state class
+
+Given the mesh, and some function space parameters (horizontal/vertical degree) through `state.__init__()`, this class builds the function spaces V2,V3,Vt, followed by the mixed function space M = V2*V3*Vt for the state variable.
+It also holds any other parameters
