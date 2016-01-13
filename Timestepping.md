@@ -1,0 +1,51 @@
+Rather than having a monolithic timestepper that encodes the scheme, we should think a little about how to encapsulate the set of operations required.  The timestepping library the James Maddison wrote for dolfin-adjoint (http://www.sciencedirect.com/science/article/pii/S0045782514000966) may provide inspiration.  Having loooked at the code in the past, I do not think we can lift it, however we may wish to consider some of the ideas.
+
+The proposed timestepping run method:
+
+```python
+def run(self):
+   t = self.t0
+   dt = self.dt
+   tmax = self.tmax
+
+   self.xn = self.x_init
+
+   while(t<tmax - 0.5*dt):
+       t += dt 
+       self.apply_nonlinear(self.xn,self.xstar)
+       self.xnp1.assign(self.xn)
+
+       for(k in range(self.maxk)):
+           self.set_ubar()  #computes self.ubar from self.xn and self.xnp1
+           self.rho_advection.step(self.xstar,self.xp) #advects rho from xstar and puts result in rho component of xp
+           self.u_advection.step(self.xstar,self.xp) #same thing for u
+           self.theta_advection.step(self.xstar,self.xp) #same thing for theta
+           for(i in range(self.maxi)):
+               self.xrhs.assign(0.) #xrhs is the residual which goes in the linear solve
+               self.apply_nonlinear(self.xp,self.xrhs)
+               self.xrhs -= self.xnp1
+               self.linear_system.solve() # solves linear system and places result in self.dy
+               self.xnp1 += self.dy
+```
+
+Is not extensible, or modifiable, without editing the main code base.  This is a recipe for problems.  James' solution was to have a timestepping object to which one _adds_ a sequence of solves.  He then picks these apart to find the dependencies and the updates (the `assign` statements above).  Perhaps a halfway house if to have a sketch like this:
+
+```python
+
+stepper = TimeStepper()
+
+stepper.add_cycle('time', tmin, tmax)
+
+t, cycle = stepper.get_cycle('time')
+
+cycle.add_expression(lambda: apply_nonlinear(...))
+
+cycle.add_cycle('k', 0, maxk)
+
+k, kcycle = cycle.get_cycle('k')
+
+kcycle.add_expression(...)
+
+```
+
+I have not thought hard about this
