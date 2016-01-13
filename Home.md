@@ -70,5 +70,5 @@ Timestepping is described on a [[separate page|Timestepping]]
 
 ### Model state class
 
-Given the mesh, and some function space parameters (horizontal/vertical degree) through `state.__init__()`, this class builds the function spaces V2,V3,Vt, followed by the mixed function space M = V2*V3*Vt for the state variable.
-It also holds any other parameters
+Given the mesh, and some function space parameters (horizontal/vertical degree) through `state.__init__()`, this class builds the function spaces `V2,V3,Vt,...` followed by the mixed function space `M = V2*V3*Vt*...` for the state variable.
+It also holds any other parameters such as dt etc.
