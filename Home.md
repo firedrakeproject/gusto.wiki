@@ -62,5 +62,31 @@ Hence, the steps are:
 (8) Increment i. If i<i_max, go to 5.
 (8) increment k. If k<k_max, go to 3.
 
+# Code implementation
+A timestepper class which has a run() method,
 
+```
+def run(self):
+   t = self.t0
+   dt = self.dt
+   tmax = self.tmax
 
+   self.xn = self.x_init
+
+   while(t<tmax - 0.5*dt):
+       t += dt 
+       self.apply_nonlinear(self.xn,self.xstar)
+       self.xnp1.assign(self.xn)
+
+       for(k in range(self.maxk)):
+           self.set_ubar()  #computes self.ubar from self.xn and self.xnp1
+           self.rho_advection.step(self.xstar,self.xp) #advects rho from xstar and puts result in rho component of xp
+           self.u_advection.step(self.xstar,self.xp) #same thing for u
+           self.theta_advection.step(self.xstar,self.xp) #same thing for theta
+           for(i in range(self.maxi)):
+               self.xrhs.assign(0.) #xrhs is the residual which goes in the linear solve
+               self.apply_nonlinear(self.xp,self.xrhs)
+               self.xrhs -= self.xnp1
+               self.linear_system.solve() # solves linear system and places result in self.dy
+               self.xnp1 += self.dy
+```         
