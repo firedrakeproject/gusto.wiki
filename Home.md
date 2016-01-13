@@ -2,6 +2,8 @@ Welcome to the dcore wiki!
 
 Here is a sketch of the proposed dcore code layout.
 
+# Mathematical Description
+
 a cartoon of the compressible equations is
 
 Dx/Dt + Nx = 0,
@@ -59,4 +61,6 @@ Hence, the steps are:
 (7) update y^{k,i+1} = y^{k,i} + dy^{k,i+1}.
 (8) Increment i. If i<i_max, go to 5.
 (8) increment k. If k<k_max, go to 3.
+
+
 
