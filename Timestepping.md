@@ -32,7 +32,15 @@ def run(self):
 
 It's useful to have the advection methods as class objects as then we can test them independently of the rest of the solver. So, a usercode execution script needs to instantiate these class objects and then put them into the timestepper class object.
 
-Q: is it better to do this with an `__init__` method or just to put them in the object from the execution script?
+The `__init__` method of the timestepper has the following interface.
+
+```
+def __init__(self, state, advection_list):
+```
+
+where state is a model state class object, and advection_list is a list of tuples, the first being a class with an apply method, and the second being an index specifying which component of the mixed function space the field should be taken from. 
+
+Lawrence also wrote:
 
 Rather than having a monolithic timestepper that encodes the scheme, we should think a little about how to encapsulate the set of operations required.  The timestepping library the James Maddison wrote for dolfin-adjoint (http://www.sciencedirect.com/science/article/pii/S0045782514000966) may provide inspiration.  Having loooked at the code in the past, I do not think we can lift it, however we may wish to consider some of the ideas.
 
