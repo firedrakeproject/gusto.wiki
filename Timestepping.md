@@ -10,6 +10,9 @@ def run(self):
 
    self.xn.assign(self.x_init)
 
+   xstar_fields = self.xstar.split()
+   xp_fields = self.xp.split()
+
    while(t<tmax - 0.5*dt):
        t += dt 
        self.apply_forcing(self.xn,self.xstar)
@@ -17,8 +20,8 @@ def run(self):
 
        for(k in range(self.maxk)):
            self.set_ubar()  #computes self.ubar from self.xn and self.xnp1
-           for advection in self.advection_list:
-               advection.apply(self.xstar,self.xp) #advects a field from xstar and puts result in field cpt of xp
+           for advection, index in self.advection_list:
+               advection.apply(xstar_fields[index],xp_fields[index]) #advects a field from xstar and puts result in xp
            for(i in range(self.maxi)):
                self.xrhs.assign(0.) #xrhs is the residual which goes in the linear solve
                self.apply_forcing(self.xp,self.xrhs)
