@@ -32,3 +32,12 @@ The reference solution is shown below.
 
 [[/images/Melvin_nhmountain.jpg]]
 
+Also useful is the reference solution from Giraldo and Restelli 2007 because they give the min and max values of the vertical velocity.
+
+[[/images/GR07_nhmountain.jpg]]
+
+Giraldo and Restelli use a sponge layer in the lateral direction - something that we haven't yet investigated. They also compare their solution the analytic solution and compute vertical momentum fluxes normalised by the analytic vertical momentum flux - this could be an interesting diagnostic to compute.
+
+# Our results
+
+The picture below shows the vertical velocity after 5hrs. It was produced using the hybrid SUPG-DG upwind option for advecting the potential temperature. The colour scale has 14 levels and ranges from -0.0048 to 0.0036 so that the lines between the colours can be compared with the figure from Melvin above.
