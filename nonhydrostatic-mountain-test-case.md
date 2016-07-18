@@ -29,3 +29,6 @@ zs(x) = ha^2/(x^2+a^2)
 where a=1km is the half width of the mountain and h=1m is the height of the mountain.
 
 The reference solution is shown below.
+
+[[/images/Melvin_nhmountain.jpg]]
+
