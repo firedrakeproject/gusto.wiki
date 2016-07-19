@@ -54,9 +54,13 @@ This shows that we can reproduce the main features of the non hydrostatic mounta
 - add a lateral sponge layer
 
 ### Using full velocity space
+[[images/V1fulldomain.jpg]]
+[[images/V1clipped.jpg]]
 
 ### longer run
+[[images/3xlong.jpg]]
 
 ### sponge layer
+[[images/doubledepth.jpg]]
 
 ### backward Euler
