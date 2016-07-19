@@ -53,6 +53,7 @@ This shows that we can reproduce the main features of the non hydrostatic mounta
 - run with backward Euler
 - add a lateral sponge layer
 - reduce SUPG parameter, or turn of SUPG entirely
+- reduce timestep incase this is a problem with the accuracy of the advection scheme (inspired by comparison with Melvin's figure 6b which is from a run with a higher Courant number and seems to be starting to show the same issues we're seeing here).
 
 ### Using full velocity space
 [[images/V1fulldomain.jpg]]
