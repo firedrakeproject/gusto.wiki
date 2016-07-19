@@ -52,6 +52,7 @@ This shows that we can reproduce the main features of the non hydrostatic mounta
 - reflections from sponge layer? Try with a deeper domain. Try ensuring mesh is flat at the edge of the sponge layer.
 - run with backward Euler
 - add a lateral sponge layer
+- reduce SUPG parameter, or turn of SUPG entirely
 
 ### Using full velocity space
 [[images/V1fulldomain.jpg]]
