@@ -46,17 +46,17 @@ The picture below shows the vertical velocity after 5hrs. It was produced using 
 
 This shows that we can reproduce the main features of the non hydrostatic mountain test - the wave fronts have the same tilt. There are two concerns: firstly the wave length is not quite correct (there is an additional trough in the upper right hand corner of Melvin's plot) and secondly there seems to be some remaining 'noise' from the initial response to the mountain (which has propagated out of the right hand side of the domain and back in on the left by this time). This is seen more clearly in the movie.
 
-** Some ideas:
+## Some ideas:
 - initialise using the full velocity space
 - run for longer to see what the steady state looks like
 - reflections from sponge layer? Try with a deeper domain. Try ensuring mesh is flat at the edge of the sponge layer.
 - run with backward Euler
 - add a lateral sponge layer
 
-*** Using full velocity space
+### Using full velocity space
 
-*** longer run
+### longer run
 
-*** sponge layer
+### sponge layer
 
-*** backward Euler
+### backward Euler
