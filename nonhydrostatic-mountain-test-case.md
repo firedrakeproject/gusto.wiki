@@ -40,4 +40,9 @@ Giraldo and Restelli use a sponge layer in the lateral direction - something tha
 
 # Our results
 
-The picture below shows the vertical velocity after 5hrs. It was produced using the hybrid SUPG-DG upwind option for advecting the potential temperature. The colour scale has 14 levels and ranges from -0.0048 to 0.0036 so that the lines between the colours can be compared with the figure from Melvin above.
+The picture below shows the vertical velocity after 5hrs. It was produced using the hybrid SUPG-DG upwind option for advecting the potential temperature. The colour scale has 14 levels and ranges from -0.0048 to 0.0036 so that the lines between the colours can be compared with the contours in the figure from Melvin above.
+
+[[images/nh_mountain.jpg]]
+
+This shows that we can reproduce the main features of the non hydrostatic mountain test - the wave fronts have the same tilt. There are two concerns: firstly the wave length is not quite correct and secondly there seems to be some remaining 'noise' from the initial response to the mountain (which has propagated out of the right hand side of the domain and back in on the left by this time). This is seen more clearly in the movie.
+
