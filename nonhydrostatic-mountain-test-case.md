@@ -52,7 +52,7 @@ This shows that we can reproduce the main features of the non hydrostatic mounta
 - reflections from sponge layer? Try with a deeper domain. Try ensuring mesh is flat at the edge of the sponge layer.
 - run with backward Euler
 - add a lateral sponge layer
-- reduce SUPG parameter, or turn of SUPG entirely
+- reduce SUPG parameter, or turn off SUPG entirely
 - reduce timestep incase this is a problem with the accuracy of the advection scheme (inspired by comparison with Melvin's figure 6b which is from a run with a higher Courant number and seems to be starting to show the same issues we're seeing here)
 - why don't we see this with the gravity wave test? Try running the gravity wave with a deformed mesh, and also some advection tests for theta and rho. Could also run the gravity wave with no mean flow and add a mountain.
 
@@ -63,7 +63,21 @@ This shows that we can reproduce the main features of the non hydrostatic mounta
 ### longer run
 [[images/3xlong.jpg]]
 
-### sponge layer
+### double depth domain
 [[images/doubledepth.jpg]]
 
-### backward Euler
+### backward Eular
+[[images/bkwd.jpg]]
+
+### no SUPG
+[[images/nosupg.jpg]]
+
+### half dt
+[[images/halfdt.jpg]]
+
+### flat sponge
+[[images/flat_sponge.jpg]]
+
+### high resolution
+doubling number of grid points in x and z direction and halving timestep
+[[images/highres.jpg]]
