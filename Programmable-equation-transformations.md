@@ -20,8 +20,9 @@ eq = mass(m) + advection(a) + diffusion(d)
 These operations are defined as follows:
 1. Calling a `Label` on a `Form` produces a `Term` encoding that form and that label.
 2. Calling a `Label` on a `Term` produces a new `Term` with the label added to the existing set.
-3. The sum of two `Terms` or a `Term` and an `Equation` is an `Equation` with the corresponding terms.
-4. `Label` should also have a `remove` method such that calling `l.remove(t)` returns a new `Term` with label `l` removed.
+3. Calling a `Label` on an `Equation` produces a new `Equation` with the label added to each `Term`.
+4. The sum of two `Terms` or a `Term` and an `Equation` is an `Equation` with the corresponding terms.
+5. `Label` should also have a `remove` method such that calling `l.remove(t)` returns a new `Term` with label `l` removed.
 
 Note in every case that operations return new objects. It is an important rule of computer symbolic algebra that you *never* change symbolic objects.
 
@@ -33,10 +34,10 @@ The point of labelling terms is to enable reasoning to eventually determine whic
 ```python
 implicit = Label("time", "implicit")
 theta = Label("time", "theta")
-eq = eq.label_map((advection, theta),
-                  (diffusion, implicit))
+eq = eq.label_map(advection, theta)
+eq = eq.label_map(diffusion, implicit))
 ```
-This is adds the right hand label to each term for which the left hand is true, for each pair in the argument list. Transformations will be applied in order, left to right. In order to make this more flexible, we should define the logical operators over `Label` objects. This is easily done with the appropriate Python magic methods. These should return symbolic expressions which we can evaluate by substituting the current values of the labels on each `Term`. This would enable, for example:
+This is adds the right hand label to each term for which the left hand is true, for each pair in the argument list. In order to make this more flexible, we should define the logical operators over `Label` objects. This is easily done with the appropriate Python magic methods. These should return symbolic expressions which we can evaluate by substituting the current values of the labels on each `Term`. This would enable, for example:
 ```python
 eq = eq.label_map((label_a and not label_b, label_c.remove))
 ```
@@ -52,3 +53,4 @@ The `label_map` method actually also provides the mechanism by which the actual 
 
 * `Equation` should have a `.form` member which strips the labels and adds the form in each Term. This enables the values to finally be passed to Firedrake.
 * Some care will be needed to establish the core taxonomy of labels so that time steppers are composable with equations. 
+* It appears to be necessary to label the unknown in each term, because it's actually not possible to discover it by inspection.
