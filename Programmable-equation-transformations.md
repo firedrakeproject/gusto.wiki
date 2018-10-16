@@ -22,4 +22,12 @@ These operations are defined as follows:
 2. Calling a `Label` on a `Term` produces a new `Term` with the label added to the existing set.
 3. The sum of two `Terms` or a `Term` and an `Equation` is an `Equation` with the corresponding terms.
 4. `Label` should also have a `remove` method such that calling `l.remove(t)` returns a new `Term` with label `l` removed.
+
 Note in every case that operations return new objects. It is an important rule of computer symbolic algebra that you *never* change symbolic objects.
+
+## Label transformations.
+
+The point of labelling terms is to enable reasoning to eventually determine which terms to apply. Let's take a simple example which labels terms for a time stepper:
+```python
+eq = eq.
+```
