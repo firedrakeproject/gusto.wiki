@@ -25,6 +25,8 @@ These operations are defined as follows:
 
 Note in every case that operations return new objects. It is an important rule of computer symbolic algebra that you *never* change symbolic objects.
 
+Note also that users never need to instantiate `Term` or `Equation` objects. They just label forms and add them together.
+
 ## Label transformations.
 
 The point of labelling terms is to enable reasoning to eventually determine which terms to apply. Let's take a simple example which labels terms for a time stepper:
