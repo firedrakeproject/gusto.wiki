@@ -29,5 +29,26 @@ Note in every case that operations return new objects. It is an important rule o
 
 The point of labelling terms is to enable reasoning to eventually determine which terms to apply. Let's take a simple example which labels terms for a time stepper:
 ```python
-eq = eq.
+implicit = Label("time", "implicit")
+theta = Label("time", "theta")
+eq = eq.label_map((advection, theta),
+                   (diffusion, implicit))
 ```
+This is adds the right hand label to each term for which the left hand is true, for each pair in the dictionary. In order to make this more flexible, we should define the logical operators over `Label` objects. This is easily done with the appropriate Python magic methods. These should return symbolic expressions which we can evaluate by substituting the current values of the labels on each `Term`. This would enable, for example:
+```python
+eq.label_map((label_a and not label_b, label_c.remove))
+```
+Because these are straight Python expressions, it's also possible to put any Python expression you like in the left hand side and its truth value will be used.
+
+Transformations will be applied in order, left to right.
+
+It is claimed that this amount of programmability, or something very close to it, will enable arbitrarily complex relabelling.
+
+## Term transformations
+
+The `label_map` method actually also provides the mechanism by which the actual term transformations can be applied. To see this, note that the right hand function in each key-value pair is simply a function which takes in a `Term` and returns a `Term`. It might be useful to enable it to return an `Equation` as well so that `Terms` can be split into multiple terms (e.g. an implicit and an explicit part). 
+
+## Other considerations.
+
+* `Equation` should have a `.form` member which strips the labels and adds the form in each Term. This enables the values to finally be passed to Firedrake.
+* Some care will be needed to establish the core taxonomy of labels so that time steppers are composable with equations. 
