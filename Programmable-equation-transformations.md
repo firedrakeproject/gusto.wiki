@@ -37,11 +37,15 @@ theta = Label("time", "theta")
 eq = eq.label_map(advection, theta)
 eq = eq.label_map(diffusion, implicit))
 ```
-This is adds the right hand label to each term for which the left hand is true, for each pair in the argument list. In order to make this more flexible, we should define the logical operators over `Label` objects. This is easily done with the appropriate Python magic methods. These should return symbolic expressions which we can evaluate by substituting the current values of the labels on each `Term`. This would enable, for example:
+This is adds the right hand label to each term for which the left hand is true. In order to make this more flexible, we should define the logical operators over `Label` objects. This is easily done with the appropriate Python magic methods. These should return symbolic expressions which we can evaluate by substituting the current values of the labels on each `Term`. This would enable, for example:
 ```python
 eq = eq.label_map((label_a and not label_b, label_c.remove))
 ```
-Because these are straight Python expressions, it's also possible to put any Python expression you like in the left hand side and its truth value will be used.
+Because these are straight Python expressions, it's also possible to put any Python expression you like in the left hand side and its truth value will be used. The general form of `label_map` is:
+```
+eq.label_map(filter, map_function)
+```
+Where `filter` is an expression comprising general Python expressions and `Label`s, linked by Boolean operations. `map_function` is a function which takes in a `Term` and returns a `Term`, an `Equation`, or `None`. Returning `None` indicates that the term concerned is to be dropped. `eq,label_map` returns a new `Equation` whose terms are the result of applying `map_function` to those `Term`s of `eq` for which `filter` is true. Where `filter` is false, the terms of `eq` are carried through to the new `Equation`. 
 
 It is claimed that this amount of programmability, or something very close to it, will enable arbitrarily complex relabelling.
 
