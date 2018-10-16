@@ -36,13 +36,11 @@ theta = Label("time", "theta")
 eq = eq.label_map((advection, theta),
                    (diffusion, implicit))
 ```
-This is adds the right hand label to each term for which the left hand is true, for each pair in the dictionary. In order to make this more flexible, we should define the logical operators over `Label` objects. This is easily done with the appropriate Python magic methods. These should return symbolic expressions which we can evaluate by substituting the current values of the labels on each `Term`. This would enable, for example:
+This is adds the right hand label to each term for which the left hand is true, for each pair in the argument list. Transformations will be applied in order, left to right. In order to make this more flexible, we should define the logical operators over `Label` objects. This is easily done with the appropriate Python magic methods. These should return symbolic expressions which we can evaluate by substituting the current values of the labels on each `Term`. This would enable, for example:
 ```python
 eq.label_map((label_a and not label_b, label_c.remove))
 ```
 Because these are straight Python expressions, it's also possible to put any Python expression you like in the left hand side and its truth value will be used.
-
-Transformations will be applied in order, left to right.
 
 It is claimed that this amount of programmability, or something very close to it, will enable arbitrarily complex relabelling.
 
