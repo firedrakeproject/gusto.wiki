@@ -41,6 +41,9 @@ This is adds the right hand label to each term for which the left hand is true. 
 ```python
 eq = eq.label_map((label_a and not label_b, label_c.remove))
 ```
+
+> LM comments. Unfortunately, it is not possible to provide magic methods to override `and`, `or`, or `not`. You can only provide `__bool__` which coerces an object to `bool`. We could instead overload the bitwise operators so you could write this as `label_a & ~label_b`, but that's quite ugly.
+
 Because these are straight Python expressions, it's also possible to put any Python expression you like in the left hand side and its truth value will be used. The general form of `label_map` is:
 ```
 eq.label_map(filter, map_function)
